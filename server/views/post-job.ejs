@@ -1,0 +1,112 @@
+<% include('layout', {title: 'Post a Job'}) %>
+
+<div class="max-w-3xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
+    <div class="bg-white py-8 px-4 shadow sm:rounded-lg sm:px-10">
+        <h2 class="text-2xl font-bold text-center text-gray-900 mb-8">Post a New Job</h2>
+        
+        <% if (typeof error !== 'undefined' && error) { %>
+            <div class="bg-red-50 border-l-4 border-red-400 p-4 mb-6">
+                <div class="flex">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-exclamation-circle text-red-400"></i>
+                    </div>
+                    <div class="ml-3">
+                        <p class="text-sm text-red-700">
+                            <%= error %>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        <% } %>
+        
+        <% if (typeof success !== 'undefined' && success) { %>
+            <div class="bg-green-50 border-l-4 border-green-400 p-4 mb-6">
+                <div class="flex">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-check-circle text-green-400"></i>
+                    </div>
+                    <div class="ml-3">
+                        <p class="text-sm text-green-700">
+                            <%= success %>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        <% } %>
+        
+        <form class="space-y-6" action="/jobs" method="POST">
+            <div>
+                <label for="title" class="block text-sm font-medium text-gray-700">
+                    Job Title
+                </label>
+                <div class="mt-1">
+                    <input id="title" name="title" type="text" required 
+                        class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                </div>
+            </div>
+
+            <div>
+                <label for="company" class="block text-sm font-medium text-gray-700">
+                    Company Name
+                </label>
+                <div class="mt-1">
+                    <input id="company" name="company" type="text" required 
+                        class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                </div>
+            </div>
+
+            <div>
+                <label for="location" class="block text-sm font-medium text-gray-700">
+                    Location
+                </label>
+                <div class="mt-1">
+                    <input id="location" name="location" type="text" required 
+                        class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                </div>
+            </div>
+
+            <div>
+                <label for="salary" class="block text-sm font-medium text-gray-700">
+                    Salary (USD)
+                </label>
+                <div class="mt-1">
+                    <input id="salary" name="salary" type="number" min="0" required 
+                        class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                </div>
+            </div>
+
+            <div>
+                <label for="description" class="block text-sm font-medium text-gray-700">
+                    Job Description
+                </label>
+                <div class="mt-1">
+                    <textarea id="description" name="description" rows="8" required 
+                        class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"></textarea>
+                </div>
+                <p class="mt-2 text-sm text-gray-500">Include responsibilities, requirements, and benefits.</p>
+            </div>
+
+            <div>
+                <label for="requirements" class="block text-sm font-medium text-gray-700">
+                    Requirements
+                </label>
+                <div class="mt-1">
+                    <textarea id="requirements" name="requirements" rows="4" 
+                        class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"></textarea>
+                </div>
+                <p class="mt-2 text-sm text-gray-500">List required qualifications, skills, and experience.</p>
+            </div>
+
+            <div class="flex justify-end space-x-4">
+                <a href="/dashboard" 
+                    class="px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                    Cancel
+                </a>
+                <button type="submit" 
+                    class="px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                    Post Job
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

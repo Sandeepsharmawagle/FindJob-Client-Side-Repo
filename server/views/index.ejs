@@ -1,0 +1,55 @@
+<% include('layout', {title: 'Home'}) %>
+
+<div class="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
+    <div class="text-center py-12">
+        <h1 class="text-4xl font-extrabold text-gray-900 sm:text-5xl sm:tracking-tight lg:text-6xl">
+            Find Your Dream Job
+        </h1>
+        <p class="mt-6 max-w-lg mx-auto text-xl text-gray-500">
+            Connect with top employers and discover opportunities that match your skills and aspirations.
+        </p>
+        <div class="mt-10 flex justify-center gap-4">
+            <a href="/jobs" class="px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700">
+                Browse Jobs
+            </a>
+            <a href="/auth/register" class="px-6 py-3 border border-transparent text-base font-medium rounded-md text-blue-700 bg-blue-100 hover:bg-blue-200">
+                Get Started
+            </a>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="mt-16">
+        <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="bg-white p-6 rounded-lg shadow">
+                <div class="flex items-center justify-center h-12 w-12 rounded-md bg-blue-500 text-white">
+                    <i class="fas fa-search"></i>
+                </div>
+                <h3 class="mt-4 text-lg font-medium text-gray-900">Find Jobs</h3>
+                <p class="mt-2 text-gray-500">
+                    Browse thousands of job listings from top companies and industries.
+                </p>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow">
+                <div class="flex items-center justify-center h-12 w-12 rounded-md bg-green-500 text-white">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <h3 class="mt-4 text-lg font-medium text-gray-900">Apply Easily</h3>
+                <p class="mt-2 text-gray-500">
+                    Submit applications with just a few clicks using our streamlined process.
+                </p>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow">
+                <div class="flex items-center justify-center h-12 w-12 rounded-md bg-purple-500 text-white">
+                    <i class="fas fa-briefcase"></i>
+                </div>
+                <h3 class="mt-4 text-lg font-medium text-gray-900">Track Applications</h3>
+                <p class="mt-2 text-gray-500">
+                    Monitor the status of your applications and receive updates.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

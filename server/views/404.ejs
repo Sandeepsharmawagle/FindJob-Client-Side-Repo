@@ -1,0 +1,39 @@
+<% include('layout', {title: 'Page Not Found'}) %>
+
+<div class="max-w-7xl mx-auto px-4 py-16 sm:px-6 lg:px-8">
+    <div class="text-center">
+        <p class="text-sm font-semibold text-blue-600 uppercase tracking-wide">404 error</p>
+        <h1 class="mt-2 text-4xl font-extrabold text-gray-900 tracking-tight sm:text-5xl">Page not found.</h1>
+        <p class="mt-2 text-lg text-gray-500">Sorry, we couldn't find the page you're looking for.</p>
+        <div class="mt-6">
+            <a href="/" class="text-base font-medium text-blue-600 hover:text-blue-500">
+                Go back home<span aria-hidden="true"> &rarr;</span>
+            </a>
+        </div>
+    </div>
+    <div class="mt-10 max-w-2xl mx-auto">
+        <div class="bg-gray-100 rounded-lg p-8">
+            <h2 class="text-lg font-medium text-gray-900">Popular pages</h2>
+            <ul class="mt-4 space-y-2">
+                <li>
+                    <a href="/jobs" class="text-blue-600 hover:text-blue-500">
+                        <i class="fas fa-briefcase mr-2"></i>
+                        Browse Jobs
+                    </a>
+                </li>
+                <li>
+                    <a href="/auth/login" class="text-blue-600 hover:text-blue-500">
+                        <i class="fas fa-sign-in-alt mr-2"></i>
+                        Login
+                    </a>
+                </li>
+                <li>
+                    <a href="/auth/register" class="text-blue-600 hover:text-blue-500">
+                        <i class="fas fa-user-plus mr-2"></i>
+                        Register
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>

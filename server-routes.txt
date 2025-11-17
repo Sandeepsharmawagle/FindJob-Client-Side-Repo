@@ -1,0 +1,40 @@
+Job Application Portal - Server Routes (Localhost)
+==================================================
+
+Base URL: http://localhost:5001/api
+
+Authentication Routes
+---------------------
+POST   /api/auth/register           # User registration
+POST   /api/auth/login              # User login
+POST   /api/auth/logout             # User logout
+GET    /api/auth/profile            # Get user profile
+
+Job Routes
+----------
+GET    /api/jobs                    # Get all jobs (with optional filters)
+GET    /api/jobs/:id                # Get job by ID
+POST   /api/jobs                    # Create job (employer/admin only)
+PUT    /api/jobs/:id                # Update job (employer/admin only)
+DELETE /api/jobs/:id                # Delete job (employer/admin only)
+
+Application Routes
+------------------
+POST   /api/applications            # Apply for job (applicant only)
+GET    /api/applications            # Get user's applications (applicant only)
+GET    /api/applications/job/:jobId # Get applications for a job (employer only)
+PUT    /api/applications/:id        # Update application status (admin only)
+
+Employer Routes
+---------------
+GET    /api/employer/jobs           # Get jobs posted by employer
+GET    /api/employer/applications   # Get applications for employer's jobs
+
+Admin Routes
+------------
+GET    /api/admin/users             # Get all users
+PUT    /api/admin/users/:id         # Update user
+DELETE /api/admin/users/:id         # Delete user
+GET    /api/admin/jobs              # Get all jobs
+DELETE /api/admin/jobs/:id          # Delete job
+GET    /api/admin/applications      # Get all applications

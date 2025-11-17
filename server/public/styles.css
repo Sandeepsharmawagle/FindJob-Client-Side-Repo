@@ -1,0 +1,73 @@
+/* Custom styles to complement Tailwind CSS */
+
+/* Form styling */
+.form-input:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.5);
+}
+
+.form-select:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.5);
+}
+
+.form-textarea:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.5);
+}
+
+/* Button hover effects */
+.btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px rgba(50, 50, 93, 0.11), 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.btn-secondary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px rgba(50, 50, 93, 0.11), 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* Card hover effects */
+.card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Animation for loading states */
+.loading-spinner {
+    border-top-color: #3b82f6;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+    .responsive-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Status badge colors */
+.status-badge.Applied {
+    background-color: #dbeafe;
+    color: #1d4ed8;
+}
+
+.status-badge.Interview {
+    background-color: #fef3c7;
+    color: #d97706;
+}
+
+.status-badge.Rejected {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+.status-badge.Active {
+    background-color: #dcfce7;
+    color: #15803d;
+}

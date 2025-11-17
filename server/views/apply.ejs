@@ -1,0 +1,100 @@
+<% include('layout', {title: 'Apply for Job'}) %>
+
+<div class="max-w-3xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
+    <div class="bg-white py-8 px-4 shadow sm:rounded-lg sm:px-10">
+        <h2 class="text-2xl font-bold text-center text-gray-900 mb-8">Apply for Position</h2>
+        
+        <% if (typeof error !== 'undefined' && error) { %>
+            <div class="bg-red-50 border-l-4 border-red-400 p-4 mb-6">
+                <div class="flex">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-exclamation-circle text-red-400"></i>
+                    </div>
+                    <div class="ml-3">
+                        <p class="text-sm text-red-700">
+                            <%= error %>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        <% } %>
+        
+        <% if (typeof success !== 'undefined' && success) { %>
+            <div class="bg-green-50 border-l-4 border-green-400 p-4 mb-6">
+                <div class="flex">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-check-circle text-green-400"></i>
+                    </div>
+                    <div class="ml-3">
+                        <p class="text-sm text-green-700">
+                            <%= success %>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        <% } %>
+        
+        <div class="mb-8 p-6 bg-gray-50 rounded-lg">
+            <h3 class="text-xl font-semibold text-gray-900"><%= job.title %></h3>
+            <div class="mt-2 flex flex-wrap gap-2">
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-100 text-blue-800">
+                    <i class="fas fa-building mr-2"></i>
+                    <%= job.company %>
+                </span>
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-green-100 text-green-800">
+                    <i class="fas fa-map-marker-alt mr-2"></i>
+                    <%= job.location %>
+                </span>
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-purple-100 text-purple-800">
+                    <i class="fas fa-dollar-sign mr-2"></i>
+                    $<%= job.salary.toLocaleString() %>
+                </span>
+            </div>
+            <p class="mt-4 text-gray-600"><%= job.description %></p>
+        </div>
+        
+        <form class="space-y-6" action="/applications" method="POST" enctype="multipart/form-data">
+            <input type="hidden" name="jobId" value="<%= job._id %>">
+            
+            <div>
+                <label for="resume" class="block text-sm font-medium text-gray-700">
+                    Upload Resume (PDF or Word Document)
+                </label>
+                <div class="mt-1">
+                    <input id="resume" name="resume" type="file" accept=".pdf,.doc,.docx" required 
+                        class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                </div>
+                <p class="mt-2 text-sm text-gray-500">Please upload your resume in PDF or Word format.</p>
+            </div>
+
+            <div>
+                <label for="coverLetter" class="block text-sm font-medium text-gray-700">
+                    Cover Letter
+                </label>
+                <div class="mt-1">
+                    <textarea id="coverLetter" name="coverLetter" rows="6" 
+                        class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"></textarea>
+                </div>
+            </div>
+
+            <div class="flex items-center">
+                <input id="terms" name="terms" type="checkbox" required 
+                    class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                <label for="terms" class="ml-2 block text-sm text-gray-900">
+                    I agree to the <a href="#" class="text-blue-600 hover:text-blue-500">Terms and Conditions</a> and confirm that the information provided is accurate.
+                </label>
+            </div>
+
+            <div class="flex justify-end space-x-4">
+                <a href="/jobs" 
+                    class="px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                    Cancel
+                </a>
+                <button type="submit" 
+                    class="px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                    Submit Application
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
